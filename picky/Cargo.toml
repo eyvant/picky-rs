@@ -21,9 +21,9 @@ repository = "https://github.com/Devolutions/picky-rs"
 include = ["src/**/*", "README.md", "CHANGELOG.md", "LICENSE-*"]
 
 [dependencies]
-picky-asn1 = { version = "0.10", path = "../picky-asn1", features = ["zeroize"] }
-picky-asn1-der = { version = "0.5", path = "../picky-asn1-der" }
-picky-asn1-x509 = { version = "0.15", path = "../picky-asn1-x509", features = ["legacy", "zeroize"] }
+picky-asn1 = { version = "0.10", features = ["zeroize"] }
+picky-asn1-der = { version = "0.5" }
+picky-asn1-x509 = { version = "0.15", features = ["legacy", "zeroize"] }
 serde = { version = "1", features = ["derive"] }
 base64 = "0.22"
 thiserror = "2"
@@ -56,7 +56,7 @@ p256 = { version = "0.14", features = ["ecdh"] }
 p384 = { version = "0.14", features = ["ecdh"] }
 p521 = { version = "0.14", features = ["ecdh"] }
 
-rsa = { version = "=0.10.0-rc.18", features = ["std"] }
+rsa = { version = "0.10", features = ["std"] }
 
 digest = "0.11"
 md5 = { package = "md-5", version = "0.11", features = ["oid"] }
@@ -81,7 +81,7 @@ inout = "0.2.2"
 # Pin transitive dependencies versions.
 # TODO: Remove when stable versions will be released.
 blake2 = { version = "=0.11.0-rc.6", optional = true }
-pkcs1 = "=0.8.0-rc.4"
+pkcs1 = "0.8"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
@@ -91,7 +91,7 @@ ring = "0.17"
 rstest = "0.26"
 expect-test = "1"
 tempfile = "3.22"
-picky-test-data = { path = "../picky-test-data", version = "0.1" }
+picky-test-data = { version = "0.1" }
 
 [features]
 default = ["x509", "jose", "http_signature", "http_trait_impl", "pkcs12"]
